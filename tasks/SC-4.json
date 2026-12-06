@@ -1,0 +1,16 @@
+{
+  "key": "SC-4",
+  "kind": "build",
+  "title": "The panel's look and motion",
+  "ubai": 45000,
+  "hours": 5,
+  "dependsOn": [],
+  "paths": [
+    "site/share/panel.css",
+    "tests/unit/css.test.mjs"
+  ],
+  "packages": [],
+  "tests": [
+    "tests/public/css.test.mjs"
+  ]
+}

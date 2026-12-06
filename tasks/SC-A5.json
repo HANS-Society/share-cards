@@ -1,0 +1,8 @@
+{
+  "key": "SC-A5",
+  "kind": "attack",
+  "title": "Attack the panel on the page",
+  "ubai": 10384,
+  "hours": 3,
+  "target": "SC-5"
+}

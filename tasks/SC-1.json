@@ -1,0 +1,19 @@
+{
+  "key": "SC-1",
+  "kind": "build",
+  "title": "The words, the post and the safety check",
+  "ubai": 45000,
+  "hours": 5,
+  "dependsOn": [],
+  "paths": [
+    "site/share/words.js",
+    "site/share/safe.js",
+    "tests/unit/words.test.mjs",
+    "tests/unit/safe.test.mjs"
+  ],
+  "packages": [],
+  "tests": [
+    "tests/public/words.test.mjs",
+    "tests/public/safe.test.mjs"
+  ]
+}

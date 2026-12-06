@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Anonymous Hansian">
+<title>Anonymous Hansian (stand-in)</title>
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#1F4FB8"/>
+    <stop offset="1" stop-color="#071027"/>
+  </linearGradient>
+  <radialGradient id="halo" cx="0.5" cy="0.38" r="0.5">
+    <stop offset="0" stop-color="#62A0FF" stop-opacity="0.45"/>
+    <stop offset="1" stop-color="#62A0FF" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<rect width="240" height="240" fill="url(#sky)"/>
+<rect width="240" height="240" fill="url(#halo)"/>
+<g fill="#0C1A3D" stroke="#94C3FF" stroke-opacity="0.5" stroke-width="2">
+  <circle cx="120" cy="96" r="38"/>
+  <path d="M44 240c0-46 34-78 76-78s76 32 76 78z"/>
+</g>
+</svg>

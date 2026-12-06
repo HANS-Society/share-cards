@@ -1,0 +1,16 @@
+{
+  "key": "SC-3",
+  "kind": "build",
+  "title": "The square pictures",
+  "ubai": 30000,
+  "hours": 4,
+  "dependsOn": [],
+  "paths": [
+    "site/share/square.js",
+    "tests/unit/square.test.mjs"
+  ],
+  "packages": [],
+  "tests": [
+    "tests/public/square.test.mjs"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "key": "SC-5",
+  "kind": "build",
+  "title": "The panel on a page",
+  "ubai": 45000,
+  "hours": 6,
+  "dependsOn": [
+    "SC-1",
+    "SC-2",
+    "SC-3",
+    "SC-4"
+  ],
+  "paths": [
+    "site/share/panel.js",
+    "tests/unit/panel.test.mjs"
+  ],
+  "packages": [],
+  "tests": [
+    "tests/public/panel.test.mjs"
+  ]
+}

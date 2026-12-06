@@ -1,0 +1,16 @@
+{
+  "key": "SC-2",
+  "kind": "build",
+  "title": "The wide pictures",
+  "ubai": 30000,
+  "hours": 4,
+  "dependsOn": [],
+  "paths": [
+    "site/share/wide.js",
+    "tests/unit/wide.test.mjs"
+  ],
+  "packages": [],
+  "tests": [
+    "tests/public/wide.test.mjs"
+  ]
+}
