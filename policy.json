@@ -1,0 +1,154 @@
+{
+  "format": "hans-factory-policy/1",
+  "competition": "share-cards",
+  "hosts": [
+    "app.joinhans.io",
+    "docs.joinhans.io",
+    "github.com",
+    "hans-society.github.io",
+    "joinhans.io",
+    "nodejs.org",
+    "registry.npmjs.org",
+    "www.joinhans.io",
+    "www.w3.org",
+    "x.com"
+  ],
+  "packages": [],
+  "limits": {
+    "maxFileBytes": 100000,
+    "maxLockfileBytes": 2000000,
+    "maxChangedFiles": 100,
+    "maxCodeLineLength": 500,
+    "maxBlobChars": 200,
+    "testTimeoutMs": 60000,
+    "outputBytes": 1000000,
+    "coverageLines": 80,
+    "minEdgeTests": 3
+  },
+  "style": {
+    "finalNewline": true,
+    "trailingSpace": false,
+    "tabs": false,
+    "maxLineLength": 120
+  },
+  "steps": [],
+  "publicTests": {
+    "tests/public/css.test.mjs": {
+      "tests": 9,
+      "sha256": "20323c7f7b71048fc54c3e03966a476579d4a2b365be577b5ceaf3c5babb119c"
+    },
+    "tests/public/panel.test.mjs": {
+      "tests": 15,
+      "sha256": "f82f3ac901560fec27cb8415a991ee3fc9e9d39b32e2a1fd49c605aa875d2599"
+    },
+    "tests/public/safe.test.mjs": {
+      "tests": 7,
+      "sha256": "f5f890211cb258fd366f17c906b09310bf24201fc1399388e9c1982808e4e7a4"
+    },
+    "tests/public/square.test.mjs": {
+      "tests": 14,
+      "sha256": "7c3b2faa7e82f58c5cede003935e914e6c8dfd10ef8acd9477f27d0006e991e0"
+    },
+    "tests/public/wide.test.mjs": {
+      "tests": 15,
+      "sha256": "756213112b475b22d6dae0eb8395df3cbafc6c1059ddf77956d3a0204afca7a2"
+    },
+    "tests/public/words.test.mjs": {
+      "tests": 9,
+      "sha256": "9cad2499fcc28ea78d549435413e04ef679959d1d610a0ad141badd0130b044f"
+    }
+  },
+  "tasks": {
+    "SC-1": {
+      "kind": "build",
+      "paths": [
+        "site/share/words.js",
+        "site/share/safe.js",
+        "tests/unit/words.test.mjs",
+        "tests/unit/safe.test.mjs"
+      ],
+      "packages": [],
+      "dependsOn": [],
+      "tests": [
+        "tests/public/words.test.mjs",
+        "tests/public/safe.test.mjs"
+      ]
+    },
+    "SC-2": {
+      "kind": "build",
+      "paths": [
+        "site/share/wide.js",
+        "tests/unit/wide.test.mjs"
+      ],
+      "packages": [],
+      "dependsOn": [],
+      "tests": [
+        "tests/public/wide.test.mjs"
+      ]
+    },
+    "SC-3": {
+      "kind": "build",
+      "paths": [
+        "site/share/square.js",
+        "tests/unit/square.test.mjs"
+      ],
+      "packages": [],
+      "dependsOn": [],
+      "tests": [
+        "tests/public/square.test.mjs"
+      ]
+    },
+    "SC-4": {
+      "kind": "build",
+      "paths": [
+        "site/share/panel.css",
+        "tests/unit/css.test.mjs"
+      ],
+      "packages": [],
+      "dependsOn": [],
+      "tests": [
+        "tests/public/css.test.mjs"
+      ]
+    },
+    "SC-5": {
+      "kind": "build",
+      "paths": [
+        "site/share/panel.js",
+        "tests/unit/panel.test.mjs"
+      ],
+      "packages": [],
+      "dependsOn": [
+        "SC-1",
+        "SC-2",
+        "SC-3",
+        "SC-4"
+      ],
+      "tests": [
+        "tests/public/panel.test.mjs"
+      ]
+    },
+    "SC-A1": {
+      "kind": "attack",
+      "target": "SC-1"
+    },
+    "SC-A2": {
+      "kind": "attack",
+      "target": "SC-2"
+    },
+    "SC-A3": {
+      "kind": "attack",
+      "target": "SC-3"
+    },
+    "SC-A4": {
+      "kind": "attack",
+      "target": "SC-4"
+    },
+    "SC-A5": {
+      "kind": "attack",
+      "target": "SC-5"
+    },
+    "SC-V1": {
+      "kind": "verify"
+    }
+  }
+}
