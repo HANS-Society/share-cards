@@ -30,6 +30,16 @@ const KICKERS = {
 
 const DISPLAY = 'Unbounded, sans-serif';
 const BODY = 'Space Grotesk, sans-serif';
+/**
+ * B5, E1, 6.6: with no display font handed in, the computer's own sans-serif sets the handle: on most computers
+ * Helvetica, Arial or Liberation Sans, which share these bold widths (thousandths of an em, from Arial Bold). The who
+ * row is then centred on them, as it is centred on Unbounded's widths when the font is handed in.
+ */
+const SANS = new Map(Object.entries({
+  '@': 975, _: 556, 0: 556, 1: 556, 2: 556, 3: 556, 4: 556, 5: 556, 6: 556, 7: 556, 8: 556, 9: 556, a: 556, b: 611,
+  c: 556, d: 611, e: 556, f: 333, g: 611, h: 611, i: 278, j: 278, k: 556, l: 278, m: 889, n: 611, o: 611, p: 611,
+  q: 611, r: 389, s: 556, t: 333, u: 611, v: 556, w: 778, x: 556, y: 556, z: 500,
+}));
 
 function isRecord(value) {
   return value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -275,7 +285,12 @@ function passport(card) {
 /** 6.6: the who row, centred on 540, at `Y`. */
 function who(card, Y) {
   const t = fitSize(card.handle, 600, 32);
-  const L = Math.round(540 - (64 + 16 + (t * units(card.handle)) / 1000) / 2);
+  let width = units(card.handle);
+  if (card.fonts.display === null) {
+    width = 0;
+    for (const c of card.handle) width += SANS.get(c);
+  }
+  const L = Math.round(540 - (64 + 16 + (t * width) / 1000) / 2);
   return {
     clip: tag('clipPath', { id: 'sc-who-clip' }, tag('circle', { cx: L + 32, cy: Y + 32, r: 32 })),
     parts: tag('circle', { id: 'sc-who-ring', cx: L + 32, cy: Y + 32, r: 35, fill: 'none', stroke: '#CFE3FF',

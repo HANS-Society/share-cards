@@ -147,3 +147,30 @@ test('G10, G12: escaped words; every variant safe, the same each time, the card 
   }
   assert.ok(ids(draw('ada-rank')).indexOf('sc-board-2') < ids(draw('ada-rank')).indexOf('sc-who-ring'));
 });
+
+test('6.6, B5, E1: with the computer\'s own font the who row stays centred on 540', () => {
+  // Helvetica, Arial and Liberation Sans set a handle at these bold widths (from Arial Bold), the computer's own
+  // sans-serif on most machines; with the display font handed in, Unbounded's widths (fit.js) centre the row.
+  const sans = { '@': 975, _: 556, a: 556, e: 556, g: 611, l: 278, m: 889, n: 611, o: 611, r: 389, v: 556, y: 556,
+    0: 556, 2: 556 };
+  const handle = '@a_very_long_name_020';
+  const t = fitSize(handle, 600, 32);
+  const own = [...handle].reduce((sum, c) => sum + sans[c], 0);
+  assert.equal(own, 12203);
+  const none = (c) => { c.fonts = { display: null, body: null }; c.handle = handle; };
+  for (const name of ['ada-rank', 'ada-payout', 'ada-badge']) {
+    const svg = draw(name, none);
+    const L = Number(attrs(svg, 'sc-who-picture').x);
+    assert.equal(L, Math.round(540 - (64 + 16 + (t * own) / 1000) / 2), name);
+    assert.equal(Number(attrs(svg, 'sc-who').x), L + 80, name);
+    assert.ok(Math.abs(L + (80 + (t * own) / 1000) / 2 - 540) <= 0.5, `${name}: the row's middle`);
+  }
+  // the finding's row: its ring starts at 250 (L 253) with Unbounded's widths, at 302 (L 305) with the computer's own
+  assert.equal(Number(attrs(draw('ada-rank', none), 'sc-who-picture').x), 305);
+  const kept = draw('ada-rank', (c) => { c.handle = handle; });
+  assert.equal(Number(attrs(kept, 'sc-who-picture').x), Math.round(540 - (80 + (t * units(handle)) / 1000) / 2));
+  assert.equal(Number(attrs(kept, 'sc-who-picture').x), 253, 'with the display font, as before');
+  // with only the body font missing the display font still sets the handle, so Unbounded's widths hold
+  const body = draw('ada-rank', (c) => { c.fonts.body = null; c.handle = handle; });
+  assert.equal(Number(attrs(body, 'sc-who-picture').x), 253);
+});
