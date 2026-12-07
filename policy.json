@@ -182,6 +182,17 @@
       ],
       "packages": [],
       "attackTests": {}
+    },
+    "SC-F4": {
+      "kind": "fix",
+      "target": "SC-4",
+      "finding": "SC-A4-2",
+      "paths": [
+        "site/share/panel.css",
+        "tests/unit/css.test.mjs"
+      ],
+      "packages": [],
+      "attackTests": {}
     }
   }
 }
