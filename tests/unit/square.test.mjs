@@ -116,8 +116,10 @@ test('6.4, 6.5: the grade and the place in each digit count; the halo dims from 
 });
 
 test('6.6: the who row centred on 540 for short and long handles', () => {
+  const wide = `@${'w'.repeat(20)}`;
+  assert.notEqual(fitSize(wide, 600, 32), fitSize(wide, 500, 32), 'a handle that tells the box apart');
   for (const [name, handle, Y] of [['ada-badge', '@ada', 892], ['ada-payout', '@a_very_long_name_02', 876],
-    ['ada-rank', '@zed', 876]]) {
+    ['ada-rank', '@zed', 876], ['ada-badge', wide, 892]]) {
     const svg = draw(name, (c) => { c.handle = handle; });
     const t = fitSize(handle, 600, 32);
     const L = Math.round(540 - (64 + 16 + (t * units(handle)) / 1000) / 2);
