@@ -204,6 +204,22 @@
       ],
       "packages": [],
       "attackTests": {}
+    },
+    "SC-F6": {
+      "kind": "fix",
+      "target": "SC-5",
+      "finding": "SC-A5-1",
+      "paths": [
+        "site/share/panel.js",
+        "tests/unit/panel.test.mjs"
+      ],
+      "packages": [],
+      "attackTests": {
+        "tests/attack/SC-5/SC-A5-1.test.mjs": {
+          "tests": null,
+          "sha256": "677f45869c55bc2668fb0be8940d475d66e1ca1109d330862345c01430449d9f"
+        }
+      }
     }
   }
 }
