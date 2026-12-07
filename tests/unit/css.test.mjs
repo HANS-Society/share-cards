@@ -293,3 +293,27 @@ test('D2, D4, D7, D8: the sheet keeps its width, the X its size, the message its
   assert.equal(get('.scp-img', 'aspect-ratio'), '1200 / 630');
   assert.equal(get('.scp[data-size="square"] .scp-img', 'aspect-ratio'), '1');
 });
+
+test('D8, D11, D12: on a narrow phone Download PNG fits its half of the panel, the sample\'s 288px one too', () => {
+  // Download PNG at .875em (14px), Space Grotesk 600: 97.41px (measured from the kit's font file); then its 1.125em
+  // icon and .5em between them. The panel is 16px to the em.
+  const EM = 16;
+  const content = 1.125 * EM + 0.5 * EM + 97.41;
+  const narrow = (within) => within.length === 1 && within[0] === '@media(max-width:24.9375em)';
+  const em = (value) => Number.parseFloat(value) * EM;
+  const sides = em(get('.scp-sheet', 'padding-left', narrow));
+  assert.equal(sides, em(get('.scp-sheet', 'padding-right', narrow)));
+  const pad = get('.scp-act', 'padding', narrow) === '0' ? 0 : em(get('.scp-act', 'padding', narrow).split(' ')[1]);
+  const gap = em(get('.scp-acts', 'gap'));
+  assert.equal(get('.scp-acts', 'grid-template-columns', phone), 'repeat(2, minmax(0, 1fr))');
+  // windows from 320 to 399 wide: the panel spans the window, or the window less 32px in the sample's frame
+  for (let window = 320; window < 400; window += 1) {
+    for (const panel of [window, window - 32]) {
+      const half = (panel - 2 * sides - gap) / 2;
+      assert.ok(half - 2 * pad >= content + 3, `${half}px of button for ${content}px at a ${panel}px panel`);
+    }
+  }
+  // from 400 the phone's own sides (1.25em) and the button's (.25em) hold it: the sample's panel is 368px there
+  assert.ok((368 - 2 * 1.25 * EM - gap) / 2 - 2 * 0.25 * EM >= content);
+  assert.equal(get('.scp-act', 'padding'), '0 .25em');
+});

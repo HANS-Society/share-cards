@@ -271,6 +271,10 @@
   .scp-x { margin: -.5em -.5em -.5em 0; }
   .scp-kinds { justify-self: stretch; }
   .scp-kind { padding: 0 .3077em; }
+  /* D8, D12: the sheet's sides come in to .75em and the actions lose their own sides, so Download PNG (its icon, .5em
+     and its words: 123.4px) fits its half of a 288px panel, the sample's in a 320px window, with room to spare. */
+  .scp-sheet { padding-right: .75em; padding-left: .75em; }
+  .scp-act { padding: 0; }
 }
 
 /* M9, K6: with reduced motion nothing moves: no turn, sweep, lean, glare, lift, shrink or turn of the X. */
