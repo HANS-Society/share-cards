@@ -12,6 +12,7 @@
   font-size: 16px;
 }
 .scp[hidden] { display: none; }
+.scp, .scp *, .scp *::before, .scp *::after { box-sizing: border-box; }
 .scp-backdrop {
   position: absolute;
   inset: 0;
@@ -22,8 +23,9 @@
 .scp-sheet {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas: "scp-kinds scp-x" "scp-stage scp-stage" "scp-sizes scp-said" "scp-acts scp-acts";
+  grid-template-columns: auto minmax(0, 1fr) 2.25em;
+  grid-template-areas: "scp-kinds scp-kinds scp-x" "scp-stage scp-stage scp-stage" "scp-sizes scp-said scp-said"
+    "scp-acts scp-acts scp-acts";
   gap: 1em .75em;
   width: 100%;
   max-width: 40em;
@@ -51,6 +53,8 @@
   margin-right: -.5em;
   padding: 0;
   border: 0;
+  border-radius: 50%;
+  font-size: 1em;
   background: transparent;
   color: var(--hv-ice2);
   cursor: pointer;
@@ -82,7 +86,8 @@
   transition: transform 260ms var(--hv-ease);
 }
 .scp[data-size="square"] .scp-pic { max-width: 24em; margin: 0 auto; }
-.scp-img { display: block; width: 100%; height: auto; }
+.scp-img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; }
+.scp[data-size="square"] .scp-img { aspect-ratio: 1; }
 .scp-pic::before, .scp-pic::after { content: ""; position: absolute; pointer-events: none; }
 .scp-pic::before {
   inset: 0;
@@ -173,6 +178,7 @@
   border: 0;
   border-radius: 99em;
   font-family: var(--hv-body);
+  font-size: 1em;
   font-weight: 600;
   white-space: nowrap;
   text-decoration: none;
@@ -258,8 +264,8 @@
 /* D11: a narrow phone, under 400 pixels: the X on a row of its own, the kind pills across theirs. */
 @media (max-width: 24.9375em) {
   .scp-sheet {
-    grid-template-areas: "scp-x scp-x" "scp-kinds scp-kinds" "scp-stage scp-stage" "scp-sizes scp-said"
-      "scp-acts scp-acts";
+    grid-template-areas: "scp-x scp-x scp-x" "scp-kinds scp-kinds scp-kinds" "scp-stage scp-stage scp-stage"
+      "scp-sizes scp-said scp-said" "scp-acts scp-acts scp-acts";
   }
   .scp-x { margin: -.5em -.5em -.5em 0; }
   .scp-kinds { justify-self: stretch; }

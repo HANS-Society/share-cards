@@ -267,3 +267,14 @@ test('M9: with reduced motion nothing leans, lifts, shrinks or turns', () => {
     assert.equal(get(sel, 'transition', reduced) ?? get(sel, 'animation', reduced), 'none', sel);
   }
 });
+
+test('D2, D4, D7, D8: the sheet keeps its width, the X its size, the message its own column', () => {
+  assert.equal(get('.scp *', 'box-sizing'), 'border-box', 'padding inside the width');
+  assert.equal(get('.scp-x', 'font-size'), '1em', 'a button takes the panel\'s 16px, not its own');
+  assert.equal(get('.scp-act', 'font-size'), '1em');
+  assert.equal(get('.scp-x', 'border-radius'), '50%', 'a round focus ring');
+  assert.equal(get('.scp-sheet', 'grid-template-columns'), 'auto minmax(0, 1fr) 2.25em',
+    'the X column fixed, so a message never moves the kind pills');
+  assert.equal(get('.scp-img', 'aspect-ratio'), '1200 / 630');
+  assert.equal(get('.scp[data-size="square"] .scp-img', 'aspect-ratio'), '1');
+});
