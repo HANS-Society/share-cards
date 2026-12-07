@@ -153,8 +153,9 @@
 .scp-kind[aria-pressed="true"], .scp-size[aria-pressed="true"] { color: var(--hv-paper); }
 .scp-kind:active, .scp-size:active { transform: scale(.96); }
 
-/* D7: the message line, its height kept when empty (1.25em at 16px). */
-.scp-said {
+/* D7: the message line, its height kept when empty (1.25em at 16px). `.scp .scp-said` outranks a page's own
+   paragraph rule, such as the sample's `.sample p` colour, so the line keeps its sky blue on any page. */
+.scp-said, .scp .scp-said {
   grid-area: scp-said;
   align-self: center;
   min-height: 1.5385em;
