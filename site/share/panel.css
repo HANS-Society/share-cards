@@ -227,13 +227,14 @@
 @keyframes scp-sink { to { opacity: 0; transform: translateY(1em) scale(.97); } }
 @keyframes scp-slide-up { from { transform: translateY(100%); } }
 @keyframes scp-slide-down { to { transform: translateY(100%); } }
+/* M3: the frame's own perspective (.scp-pic) gives the turn its depth, once: no perspective() in the turn. */
 @keyframes scp-turn-a {
-  from { opacity: .6; transform: perspective(60em) translateX(-3%) rotateY(-24deg) scale(.94); }
-  to { opacity: 1; transform: perspective(60em) translateX(0) rotateY(0deg) scale(1); }
+  from { opacity: .6; transform: translateX(-3%) rotateY(-24deg) scale(.94); }
+  to { opacity: 1; transform: translateX(0) rotateY(0deg) scale(1); }
 }
 @keyframes scp-turn-b {
-  from { opacity: .6; transform: perspective(60em) translateX(-3%) rotateY(-24deg) scale(.94); }
-  to { opacity: 1; transform: perspective(60em) translateX(0) rotateY(0deg) scale(1); }
+  from { opacity: .6; transform: translateX(-3%) rotateY(-24deg) scale(.94); }
+  to { opacity: 1; transform: translateX(0) rotateY(0deg) scale(1); }
 }
 @keyframes scp-sweep-a { from { transform: translateX(-130%); } to { transform: translateX(130%); } }
 @keyframes scp-sweep-b { from { transform: translateX(-130%); } to { transform: translateX(130%); } }
