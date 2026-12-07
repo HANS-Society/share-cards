@@ -18,6 +18,7 @@ const WORDY = new Set(['text', 'tspan', 'style']);
 const BLANK = /^[ \t\r\n]*$/;
 const ENTITY = /&(?!(?:amp|lt|gt|quot|#39);)/;
 const ID = /^sc-[a-z0-9-]{1,40}$/;
+const REF = /url\(#(sc-[a-z0-9-]{1,40})\)/y;
 const BASE64 = '[A-Za-z0-9+/]+={0,2}';
 const PICTURE = new RegExp(`^data:image/(?:png|jpeg|webp|svg\\+xml);base64,(${BASE64})$`);
 const FONT = `data:font/woff2;base64,(${BASE64})`;
@@ -95,7 +96,8 @@ function check(text) {
         ids.add(value);
       }
       for (const m of value.matchAll(/url\(/gi)) {
-        const ref = /^url\(#([^)]*)\)/.exec(value.slice(m.index));
+        REF.lastIndex = m.index;
+        const ref = REF.exec(value); // a bounded read at each url(, so many of them stay fast
         if (ref === null) return false; // S11
         urls.push(ref[1]);
       }

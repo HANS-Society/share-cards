@@ -213,8 +213,7 @@ export function postLink(card, link) {
   needType(isRecord(card), 'card');
   needType(typeof card.post === 'string', 'card.post');
   needType(typeof link === 'string', 'link');
-  const size = [...card.post].length;
-  needValue(size >= 1 && size <= 240, 'card.post');
+  needValue(card.post.length >= 1 && card.post.length <= 240, 'card.post');
   needValue(LINK.test(link) && !link.slice(8).includes('//'), 'link');
   const u = new URL('https://x.com/intent/post');
   u.searchParams.set('text', card.post);
