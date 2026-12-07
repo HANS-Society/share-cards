@@ -141,7 +141,7 @@ function grouped(n) {
 
 /** W7: the cut rule. */
 function cut(title) {
-  return title.length <= 32 ? title : `${title.slice(0, 31).replace(/ +$/, '')}…`;
+  return title.length <= 32 ? title : `${title.slice(0, 31).replace(/ +$/, '')}\u2026`;
 }
 
 const WORD = { founder: 'Founder', citizen: 'Citizen', visitor: 'Visitor', temp: 'Temp Resident',
