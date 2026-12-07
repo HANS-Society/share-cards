@@ -250,3 +250,48 @@ test('P18: destroy mid close and twice; nothing after it', async () => {
   await flush();
   assert.equal(p.root(), null);
 });
+
+test('P1: a type rule after a value rule still comes first', () => {
+  assert.throws(() => panelMarkup({ id: 'bad', kinds: ALL, kind: 'passport', size: 5 }), TypeError);
+  assert.throws(() => panelMarkup({ id: 'bad', kinds: ['rank'], kind: 3, size: 'wide' }), TypeError);
+});
+
+test('P9: the request\'s badge comes back with the Badge pill; a press while a download runs does nothing', () => {
+  const p = page();
+  p.panel.open(ada({ kind: 'payout', badge: 'builder' }));
+  p.stage.click(p.q('[data-kind="badge"]'));
+  assert.equal(p.q('.scp-img').getAttribute('alt'), '@ada earned the Builder II badge');
+  p.stage.click(p.q('.scp-down'));
+  p.stage.click(p.q('.scp-down').querySelector('span'));
+  assert.equal(p.stage.pictures.length, 1);
+});
+
+test('P11, P18: a download that cannot start ends; nothing is drawn or saved after destroy', () => {
+  const p = page();
+  p.panel.open(ada());
+  p.stage.click(p.q('.scp-down'));
+  p.panel.destroy();
+  p.stage.finishPictures();
+  assert.deepEqual([p.stage.drawn, p.stage.saved], [[], []]);
+  const { document, window, stage } = makeStage();
+  const broken = new Proxy(window, {
+    get: (t, key) => (key === 'Image' ? function Image() { throw new Error('no pictures here'); } : t[key]),
+  });
+  const panel = mountShare({ document, window: broken });
+  panel.open(ada());
+  const q = (selector) => stage.all(document.body, 'div')[0].querySelector(selector);
+  stage.click(q('.scp-down'));
+  assert.equal(q('.scp-said').textContent, 'Download failed');
+  assert.equal(q('.scp-down').hasAttribute('aria-busy'), false);
+});
+
+test('P7, P14: an open during closing keeps the opener the panel was opened from', () => {
+  const p = page();
+  p.panel.open(ada());
+  p.panel.close();
+  assert.equal(p.stage.active, p.share);
+  p.stage.focus(p.other);
+  p.panel.open(ada());
+  p.panel.close();
+  assert.equal(p.stage.active, p.share);
+});

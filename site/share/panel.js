@@ -210,8 +210,9 @@ export function mountShare(env) {
       pressed.removeAttribute('aria-busy');
       if (at === epoch && state === 'open') say(words);
     };
-    const image = new win.Image();
-    image.addEventListener('load', () => {
+    let image;
+    const draw = () => {
+      if (gone || ended) return;
       try {
         const canvas = doc.createElement('canvas');
         canvas.width = width;
@@ -228,9 +229,15 @@ export function mountShare(env) {
       } catch {
         end('Download failed');
       }
-    });
-    image.addEventListener('error', () => end('Download failed'));
-    image.src = q('.scp-img').getAttribute('src');
+    };
+    try {
+      image = new win.Image();
+      image.addEventListener('load', draw);
+      image.addEventListener('error', () => end('Download failed'));
+      image.src = q('.scp-img').getAttribute('src');
+    } catch {
+      end('Download failed');
+    }
   }
 
   /** P9. */
@@ -346,7 +353,7 @@ export function mountShare(env) {
     }
     const wasOpen = state === 'open';
     const size = wasOpen ? current.size : 'wide';
-    if (!wasOpen) opener = doc.activeElement;
+    if (state === 'closed') opener = doc.activeElement;
     closeTimer = stop(closeTimer);
     saidTimer = stop(saidTimer);
     epoch += 1;
