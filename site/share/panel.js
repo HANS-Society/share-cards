@@ -278,6 +278,13 @@ export function mountShare(env) {
   }
 
   /** P13: Escape, and Tab kept inside. */
+  /** P4, P13: with two panels open on one page, the focus that is in neither belongs to the one on top, the later. */
+  function onTop() {
+    const open = [...doc.body.children].filter((e) => e.classList.contains('scp')
+      && e.getAttribute('data-state') === 'open');
+    return open[open.length - 1] === root;
+  }
+
   function heardKey(event) {
     if (state !== 'open') return;
     if (event.key === 'Escape') {
@@ -289,6 +296,7 @@ export function mountShare(env) {
     const order = [q('.scp-x'), ...q('.scp-kinds').children, ...q('.scp-sizes').children, q('.scp-post'),
       q('.scp-copy'), q('.scp-down')].filter((e) => !e.hasAttribute('disabled'));
     const at = order.indexOf(doc.activeElement);
+    if (at === -1 && !onTop()) return;
     let to = null;
     if (at === -1) [to] = order;
     else if (!event.shiftKey && at === order.length - 1) [to] = order;

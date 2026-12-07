@@ -324,3 +324,41 @@ test('P7, P14: an open during closing keeps the opener the panel was opened from
   p.panel.close();
   assert.equal(p.stage.active, p.share);
 });
+
+test('P4, P13: two panels open on one page: each keeps its own Tab, and a stray focus goes to the one on top', () => {
+  const { document, window, stage } = makeStage();
+  const lower = mountShare({ document, window });
+  const upper = mountShare({ document, window });
+  const roots = () => stage.all(document.body, 'div').filter((d) => d.classList.contains('scp'));
+  lower.open(ada());
+  upper.open({ share: shareOf('otto99'), link: 'https://app.joinhans.io/@otto99' });
+  const [low, up] = roots();
+  const inUp = (selector) => up.querySelector(selector);
+  assert.equal(document.activeElement, inUp('.scp-x'));
+  // Tab from Close is left to the browser; neither panel pulls the focus away
+  const step = stage.key('Tab');
+  assert.equal(step.defaultPrevented, false);
+  assert.equal(document.activeElement, inUp('.scp-x'));
+  // the last of the top panel wraps to its own first, and Shift + Tab on its first to its own last
+  inUp('.scp-down').focus();
+  assert.equal(stage.key('Tab').defaultPrevented, true);
+  assert.equal(document.activeElement, inUp('.scp-x'));
+  assert.equal(stage.key('Tab', { shiftKey: true }).defaultPrevented, true);
+  assert.equal(document.activeElement, inUp('.scp-down'));
+  // a focus in neither panel goes to the first of the one on top, the later one, whichever opened first
+  const outside = document.createElement('button');
+  document.body.appendChild(outside);
+  outside.focus();
+  assert.equal(stage.key('Tab').defaultPrevented, true);
+  assert.equal(document.activeElement, inUp('.scp-x'));
+  // once the top one closes, the other keeps the focus inside itself again
+  upper.close();
+  outside.focus();
+  assert.equal(stage.key('Tab').defaultPrevented, true);
+  assert.equal(document.activeElement, low.querySelector('.scp-x'));
+  lower.close();
+  outside.focus();
+  assert.equal(stage.key('Tab').defaultPrevented, false, 'with no panel open, Tab is the browser\'s');
+  upper.destroy();
+  lower.destroy();
+});
