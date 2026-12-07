@@ -171,6 +171,17 @@
       ],
       "packages": [],
       "attackTests": {}
+    },
+    "SC-F3": {
+      "kind": "fix",
+      "target": "SC-4",
+      "finding": "SC-A4-1",
+      "paths": [
+        "site/share/panel.css",
+        "tests/unit/css.test.mjs"
+      ],
+      "packages": [],
+      "attackTests": {}
     }
   }
 }
