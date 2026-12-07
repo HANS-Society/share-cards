@@ -220,6 +220,22 @@
           "sha256": "677f45869c55bc2668fb0be8940d475d66e1ca1109d330862345c01430449d9f"
         }
       }
+    },
+    "SC-F7": {
+      "kind": "fix",
+      "target": "SC-5",
+      "finding": "SC-A5-2",
+      "paths": [
+        "site/share/panel.js",
+        "tests/unit/panel.test.mjs"
+      ],
+      "packages": [],
+      "attackTests": {
+        "tests/attack/SC-5/SC-A5-2.test.mjs": {
+          "tests": null,
+          "sha256": "632f25a85ccaa903e3679a0216e12b68e24f1d7b67f4dac49f62a88171d1cf3f"
+        }
+      }
     }
   }
 }
