@@ -69,7 +69,7 @@ test('G1: the values of a badge, a payout and a rank', () => {
   refused('ada-badge', (c) => { c.badge.tier = 2; }, RangeError, 'a tier against its label');
   for (const [title, ok] of [['A'.repeat(32), true], ['A'.repeat(33), false], [`${'A'.repeat(31)}${ELLIPSIS}`, true],
     [`${'A'.repeat(32)}${ELLIPSIS}`, false], [ELLIPSIS, false], ['', false], ["R&D: Tom's (v2)!", true],
-    ['a/b', false], ['a"b', false], [`a${ELLIPSIS}b`, false]]) {
+    ['a/b', false], ['a"b', false], [`a${ELLIPSIS}b`, false], [`a${ELLIPSIS}b${ELLIPSIS}`, false]]) {
     if (ok) accepted('ada-payout', (c) => { c.title = title; }, title);
     else refused('ada-payout', (c) => { c.title = title; }, RangeError, title);
   }
@@ -95,6 +95,9 @@ test('6.2: one badge, a tier of 1, and the more chip', () => {
   assert.deepEqual(ids(one).filter((id) => /^sc-(badge|pips|more|socket)/.test(id)), ['sc-badges', 'sc-badge-1',
     'sc-pips-1']);
   assert.deepEqual(readSvg(one).filter((n) => n.tag === 'circle' && !n.attrs.id).map((n) => n.attrs.cx), ['564']);
+  const two = drawWide(changed('ada-passport', (c) => { c.badges = [badge('guardian', 2, 'Guardian II')]; }));
+  assert.deepEqual(readSvg(two).filter((n) => n.tag === 'circle' && !n.attrs.id).map((n) => n.attrs.cx),
+    ['556.5', '571.5']);
   const more = drawWide(changed('ada-passport', (c) => { c.more = 4; }));
   assert.deepEqual(attrs(more, 'sc-more-chip'), { id: 'sc-more-chip', x: '898', y: '425', width: '76', height: '50',
     rx: '25', fill: 'url(#sc-chip)', stroke: '#CFE3FF', 'stroke-opacity': '0.28', 'stroke-width': '1.5' });
