@@ -30,6 +30,23 @@ const KICKERS = {
 
 const DISPLAY = 'Unbounded, sans-serif';
 const BODY = 'Space Grotesk, sans-serif';
+/**
+ * B5, E1: with no display font handed in, the computer's own sans-serif sets the display words, and these characters
+ * can be wider there than in Unbounded. Each is the widest of Arial, Verdana, Segoe UI, Tahoma, Calibri, Trebuchet MS
+ * and Inter, bold, in thousandths of an em, rounded up; those fonts set every other character of WIDTHS narrower.
+ */
+const FALLBACK = new Map([['1', 711], ['_', 711], ['i', 342], ['j', 403], ['l', 342], ['I', 546], [' ', 342],
+  ['.', 368], [',', 368], [':', 403], [';', 403], ["'", 339], ['(', 544], [')', 544], ['!', 403], ['+', 868],
+  ['-', 480], [ELLIPSIS, 1049]]);
+
+/** G11, and with the computer's own font (B5) no larger than the words fit their box at FALLBACK's widths (E1). */
+function fit(card, words, box, max) {
+  const size = fitSize(words, box, max);
+  if (card.fonts.display !== null) return size;
+  let sum = 0;
+  for (const c of words) sum += Math.max(units(c), FALLBACK.get(c) ?? 0);
+  return Math.min(size, Math.floor((box * 1000) / Math.max(1, sum)));
+}
 
 function isRecord(value) {
   return value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -262,7 +279,7 @@ function passport(card) {
       + image('sc-portrait', 80, 144, 390, card.picture, 'sc-portrait-clip')
       + tag('rect', { id: 'sc-portrait-rim', x: 80.75, y: 144.75, width: 388.5, height: 388.5, rx: 27.25,
         fill: 'none', stroke: '#CFE3FF', 'stroke-opacity': 0.3, 'stroke-width': 1.5 })
-      + display('sc-name', 514, 228, fitSize(card.handle, 606, 72), card.handle)
+      + display('sc-name', 514, 228, fit(card, card.handle, 606, 72), card.handle)
       + text('sc-hansian', 514, 276, BODY, 26, 500, '#94C3FF', card.hansian)
       + chip('level', levelX, card.levelIcon, card.level)
       + chip('residency', residencyX, card.residencyIcon, card.residency)
@@ -272,7 +289,7 @@ function passport(card) {
 
 /** 6.6: the who row at `L`, `Y`. */
 function who(card, L, Y) {
-  const t = fitSize(card.handle, 500, 30);
+  const t = fit(card, card.handle, 500, 30);
   return {
     clip: tag('clipPath', { id: 'sc-who-clip' }, tag('circle', { cx: L + 32, cy: Y + 32, r: 32 })),
     parts: tag('circle', { id: 'sc-who-ring', cx: L + 32, cy: Y + 32, r: 35, fill: 'none', stroke: '#CFE3FF',
@@ -305,7 +322,7 @@ function badge(card) {
       + image('sc-badge', 110, 140, 380, picture)
       + (tier > 0 ? tag('g', { id: 'sc-pips', fill: '#94C3FF' }, pips) : '')
       + caps('sc-kicker', 560, 226, card.kicker)
-      + display('sc-label', 560, 300, fitSize(label, 560, 64), label)
+      + display('sc-label', 560, 300, fit(card, label, 560, 64), label)
       + row.parts,
   };
 }
@@ -320,7 +337,7 @@ function payout(card) {
       + display('sc-grade', 300, three ? 371 : 378, three ? 88 : 112, String(card.grade), MIDDLE)
       + caps('sc-caption', 300, 430, 'GRADE', MIDDLE)
       + caps('sc-kicker', 540, 218, card.kicker)
-      + display('sc-title', 540, 292, fitSize(card.title, 580, 60), card.title)
+      + display('sc-title', 540, 292, fit(card, card.title, 580, 60), card.title)
       + display('sc-ubai', 540, 370, 48, card.ubai, {}, '#DCEBFF')
       + row.parts,
   };
