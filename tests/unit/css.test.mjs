@@ -317,3 +317,31 @@ test('D8, D11, D12: on a narrow phone Download PNG fits its half of the panel, t
   assert.ok((368 - 2 * 1.25 * EM - gap) / 2 - 2 * 0.25 * EM >= content);
   assert.equal(get('.scp-act', 'padding'), '0 .25em');
 });
+
+test('M3: the turn has one depth, the frame\'s, so its near edge stays inside the frame', () => {
+  // The frame's perspective and a perspective() in the turn's transform would both project the picture: two 60em
+  // projections are one of 30em.
+  assert.equal(get('.scp-pic', 'perspective'), '60em');
+  let depths = 1;
+  for (const t of ['a', 'b']) {
+    for (const frame of Object.values(framesOf(get(`.scp-pic[data-turn="${t}"] .scp-img`, 'animation')))) {
+      depths += (frame.transform.match(/perspective\(/g) ?? []).length;
+    }
+  }
+  assert.equal(depths, 1, 'no perspective() in the turn');
+  // The turn's first frame, projected as a browser does about the frame's centre: x of the left and right edges
+  const edges = (width, d) => [-1, 1].map((side) => {
+    const x = side * (width / 2) * 0.94;
+    const rad = (-24 * Math.PI) / 180;
+    const z = -x * Math.sin(rad);
+    return width / 2 + (x * Math.cos(rad) - 0.03 * width) * (d / (d - z));
+  });
+  const one = edges(600, 60 * 16).map((v) => Math.round(v * 10) / 10);
+  assert.deepEqual(one, [53.8, 572.1], 'the finding\'s single projection, in a 600px frame');
+  // the frames the panel has: wide up to 600px (40em less the sheet's sides), square 24em or 20em, a 320px phone's
+  for (const width of [600, 24 * 16, 20 * 16, 296]) {
+    const [left, right] = edges(width, 60 * 16);
+    assert.ok(left >= 0 && right <= width, `${left} to ${right} in ${width}px`);
+  }
+  assert.ok(edges(600, 30 * 16)[1] > 600, 'two projections would cross the right side');
+});
