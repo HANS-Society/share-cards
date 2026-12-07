@@ -152,6 +152,21 @@ test('D7: the message line keeps its height', () => {
   assert.ok(get('.scp-said', 'font').startsWith('600 .8125em'));
 });
 
+test('D7: the message line keeps its sky blue against a page\'s own paragraph rule', () => {
+  // [ids, classes and attributes, elements] of a plain selector, enough for the selectors compared here.
+  const weight = (selector) => [0, (selector.match(/[.[]/g) ?? []).length,
+    selector.split(/[\s>+~]+/).filter((part) => /^[a-z]/i.test(part)).length];
+  const outranks = (a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2];
+  const page = readFileSync(new URL('../../site/kit/page.css', import.meta.url), 'utf8');
+  assert.match(page, /\.sample p \{ color: var\(--hv-muted\); \}/, 'the sample page colours its paragraphs');
+  assert.deepEqual(weight('.sample p'), [0, 1, 1]);
+  const own = sheet.rules.filter((r) => r.within.length === 0 && r.decls.get('color') === 'var(--hv-sky)')
+    .flatMap((r) => r.selectors).filter((s) => s.endsWith('.scp-said'));
+  assert.ok(own.some((s) => outranks(weight(s), weight('.sample p')) > 0), own.join(', '));
+  assert.ok(!sheet.rules.some((r) => r.selectors.some((s) => s.includes('scp-said')) && r.decls.has('color')
+    && r.decls.get('color') !== 'var(--hv-sky)'), 'no other colour for the line');
+});
+
 test('D8, D9: the actions, the primary and the quiet ones, busy and disabled', () => {
   assert.equal(get('.scp-acts', 'grid-template-columns'), 'repeat(3, minmax(0, 1fr))');
   assert.equal(get('.scp-acts', 'gap'), '.625em');
