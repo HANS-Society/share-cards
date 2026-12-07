@@ -168,6 +168,39 @@ test('6.6, G11: the who row fits a long handle', () => {
   assert.ok(t * units(handle) <= 500 * 1000);
 });
 
+test('B5, E1, G11: with the computer\'s own font, each fitted line stays in its box', () => {
+  // The widest a bold sans-serif sets these characters (Arial, Verdana, Segoe UI, Tahoma, Calibri, Trebuchet MS and
+  // Inter, bold, rounded up); every other character is narrower there than fit.js's Unbounded widths.
+  const wider = { 1: 711, _: 711, i: 342, j: 403, l: 342, I: 546, ' ': 342, '.': 368, ',': 368, ':': 403, ';': 403,
+    "'": 339, '(': 544, ')': 544, '!': 403, '+': 868, '-': 480, [ELLIPSIS]: 1049 };
+  const width = (words) => [...words].reduce((sum, c) => sum + Math.max(units(c), wider[c] ?? 0), 0);
+  const size = (words, box, max) => Math.min(fitSize(words, box, max), Math.floor((box * 1000) / width(words)));
+  const none = (c) => { c.fonts = { display: null, body: null }; };
+  const sizeOf = (svg, id) => Number(attrs(svg, id)['font-size']);
+  const long = `@${'_'.repeat(16)}`;
+  for (const handle of [long, `@${'_'.repeat(20)}`, '@ill1jl1_ji1lj_1il1j', '@ada', '@otto99']) {
+    const passport = drawWide(changed('ada-passport', (c) => { none(c); c.handle = handle; }));
+    assert.equal(sizeOf(passport, 'sc-name'), size(handle, 606, 72), handle);
+    assert.ok(sizeOf(passport, 'sc-name') * width(handle) <= 606 * 1000, handle);
+    const rank = drawWide(changed('ada-rank', (c) => { none(c); c.handle = handle; }));
+    assert.equal(sizeOf(rank, 'sc-who'), size(handle, 500, 30), handle);
+  }
+  assert.equal(sizeOf(drawWide(changed('ada-passport', (c) => { none(c); c.handle = long; })), 'sc-name'), 48);
+  assert.equal(fitSize(long, 606, 72), 69, 'Unbounded\'s own fit of the same handle');
+  for (const title of ["Ill-fit: (j.1), lil' i! +1;", `${'l'.repeat(31)}${ELLIPSIS}`, 'Payout table']) {
+    const svg = drawWide(changed('ada-payout', (c) => { none(c); c.title = title; }));
+    assert.equal(sizeOf(svg, 'sc-title'), size(title, 580, 60), title);
+  }
+  for (const [label, tier] of [['All-rounder', 0], ['Hub voice III', 3], ['First task', 0]]) {
+    const id = label === 'Hub voice III' ? 'hub-voice' : label === 'All-rounder' ? 'all-rounder' : 'first-task';
+    const svg = drawWide(changed('ada-badge', (c) => { none(c); c.badge = badge(id, tier, label); }));
+    assert.equal(sizeOf(svg, 'sc-label'), size(label, 560, 64), label);
+  }
+  // With the display font handed in, every size is fitSize's, as G11 has it.
+  const kept = drawWide(changed('ada-passport', (c) => { c.fonts.body = null; c.handle = long; }));
+  assert.equal(sizeOf(kept, 'sc-name'), 69);
+});
+
 test('G10: words escaped in the title and the label', () => {
   const svg = drawWide(changed('ada-payout', (c) => { c.title = "R&D: Tom's (v2)!"; }));
   assert.equal(part(svg, 'sc-title').words, 'R&amp;D: Tom&#39;s (v2)!');
