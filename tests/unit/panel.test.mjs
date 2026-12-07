@@ -285,6 +285,35 @@ test('P11, P18: a download that cannot start ends; nothing is drawn or saved aft
   assert.equal(q('.scp-down').hasAttribute('aria-busy'), false);
 });
 
+test('P7, P11, D9: an open during a download rebuilds a Download PNG that stays busy until it ends', () => {
+  const p = page();
+  const busy = () => p.q('.scp-down').getAttribute('aria-busy');
+  const zed = { share: shareOf('zed'), link: 'https://app.joinhans.io/@zed' };
+  p.panel.open(ada());
+  p.stage.click(p.q('.scp-down'));
+  p.panel.open(zed);
+  assert.equal(busy(), 'true', 'the new button shows the download that still runs');
+  p.stage.click(p.q('[data-size="square"]'));
+  p.stage.click(p.q('[data-kind="rank"]'));
+  assert.equal(busy(), 'true', 'a new size or kind keeps it');
+  p.stage.click(p.q('.scp-down'));
+  assert.equal(p.stage.pictures.length, 1, 'still one download');
+  p.stage.finishPictures();
+  assert.equal(busy(), null);
+  assert.equal(p.said(), '', 'the answer of an earlier open says nothing');
+  const first = fileName(cardOf(shareOf('ada'), { kind: 'passport' }), 'wide');
+  assert.deepEqual(p.stage.saved.map((s) => s.download), [first], 'the file of the press');
+
+  p.stage.click(p.q('.scp-down'));
+  p.panel.close();
+  p.panel.open(ada());
+  assert.equal(busy(), 'true', 'closed and opened again while it runs');
+  p.stage.finishPictures(false);
+  assert.equal(busy(), null, 'a failure ends it on the button shown too');
+  p.stage.click(p.q('.scp-down'));
+  assert.equal(busy(), 'true', 'a new download can start');
+});
+
 test('P7, P14: an open during closing keeps the opener the panel was opened from', () => {
   const p = page();
   p.panel.open(ada());
