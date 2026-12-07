@@ -1,1 +1,287 @@
-/* SC-4 builds this file (tasks/SC-4.md): the panel's look and motion, SPEC.md section 8. */
+/* SC-4: the panel's look and motion, SPEC.md section 8. Measures in em at the panel's 16px; a rule that sets its own
+   smaller font-size measures in its own em (the pills' words are 13px: 44px is 3.3846em, 16px is 1.2308em). */
+
+/* D1, D2, K7d, K8: the layer, the backdrop and the sheet. */
+.scp {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 1em;
+  font-size: 16px;
+}
+.scp[hidden] { display: none; }
+.scp, .scp *, .scp *::before, .scp *::after { box-sizing: border-box; }
+.scp-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(2, 5, 13, .62);
+  -webkit-backdrop-filter: blur(.75em) saturate(1.2);
+  backdrop-filter: blur(.75em) saturate(1.2);
+}
+.scp-sheet {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 2.25em;
+  grid-template-areas: "scp-kinds scp-kinds scp-x" "scp-stage scp-stage scp-stage" "scp-sizes scp-said scp-said"
+    "scp-acts scp-acts scp-acts";
+  gap: 1em .75em;
+  width: 100%;
+  max-width: 40em;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 1em 1.25em 1.25em;
+  border-radius: 1.75em;
+  color: var(--hv-paper);
+  font-family: var(--hv-body);
+  background: var(--hv-glass-hi), linear-gradient(155deg, var(--hv-navy2), var(--hv-navy));
+  box-shadow: inset 0 0 0 1px var(--hv-line-2), inset 0 1px 0 rgba(235, 244, 255, .45),
+    0 2em 4em -1em rgba(0, 0, 0, .7), 0 .5em 2.5em -.75em rgba(98, 160, 255, .3);
+}
+
+/* D4: the X, a disc in a 2.75em square, .5em past the grid's right edge. */
+.scp-x {
+  grid-area: scp-x;
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-self: start;
+  justify-self: end;
+  width: 2.75em;
+  height: 2.75em;
+  margin-right: -.5em;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  font-size: 1em;
+  background: transparent;
+  color: var(--hv-ice2);
+  cursor: pointer;
+  transition: transform 160ms var(--hv-spring);
+}
+.scp-x::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 2em;
+  height: 2em;
+  margin: auto;
+  border-radius: 50%;
+  background: var(--hv-navy2);
+  box-shadow: inset 0 0 0 1px var(--hv-line-2);
+}
+.scp-x svg { position: relative; width: 1.125em; height: 1.125em; }
+
+/* D5, M3, M4, M6: the frame, the lean on it, the turn on the picture, the sweep and the glare over it. */
+.scp-stage { grid-area: scp-stage; min-width: 0; perspective: 60em; }
+.scp-pic {
+  position: relative;
+  overflow: hidden;
+  border-radius: .875em;
+  background: var(--hv-bg);
+  box-shadow: 0 0 0 1px var(--hv-line-2), 0 1.5em 3em -1em rgba(0, 0, 0, .7);
+  perspective: 60em;
+  transform: rotateX(calc(var(--scp-ty, 0) * -6deg)) rotateY(calc(var(--scp-tx, 0) * 8deg));
+  transition: transform 260ms var(--hv-ease);
+}
+.scp[data-size="square"] .scp-pic { max-width: 24em; margin: 0 auto; }
+.scp-img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; }
+.scp[data-size="square"] .scp-img { aspect-ratio: 1; }
+.scp-pic::before, .scp-pic::after { content: ""; position: absolute; pointer-events: none; }
+.scp-pic::before {
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(105deg, transparent 35%, rgba(234, 243, 255, .3) 50%, transparent 65%);
+  transform: translateX(-130%);
+}
+.scp-pic::after {
+  inset: -30%;
+  z-index: 2;
+  background: radial-gradient(circle, rgba(234, 243, 255, .16), transparent 45%);
+  opacity: 0;
+  transform: translate(calc(var(--scp-tx, 0) * 18%), calc(var(--scp-ty, 0) * 18%));
+  transition: transform 260ms var(--hv-ease), opacity 240ms var(--hv-ease);
+}
+
+/* D6, M5: the pills, a capsule that hugs its buttons, and the lens under the pressed one. */
+.scp-kinds, .scp-sizes {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  justify-self: start;
+  align-self: center;
+  max-width: 100%;
+  padding: .25em;
+  border-radius: 99em;
+  background: rgba(10, 22, 52, .6);
+  box-shadow: inset 0 0 0 1px var(--hv-line);
+}
+.scp-kinds { grid-area: scp-kinds; }
+.scp-sizes { grid-area: scp-sizes; --scp-n: 2; }
+.scp-kinds::before, .scp-sizes::before {
+  content: "";
+  position: absolute;
+  top: .25em;
+  bottom: .25em;
+  left: .25em;
+  width: calc((100% - .5em) / var(--scp-n, 1));
+  border-radius: 99em;
+  background: radial-gradient(120% 140% at 50% 0%, rgba(220, 236, 255, .34), rgba(98, 160, 255, .14) 55%,
+    rgba(98, 160, 255, .04));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), inset 0 -1px 0 rgba(140, 190, 255, .25),
+    0 .375em 1.375em -.375em rgba(98, 160, 255, .6);
+  transform: translateX(calc(var(--scp-k, 0) * 100%));
+  transition: transform 380ms var(--hv-spring);
+}
+.scp-kind, .scp-size {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  min-height: 3.3846em;
+  padding: 0 1.2308em;
+  border: 0;
+  border-radius: 99em;
+  background: transparent;
+  color: var(--hv-muted);
+  font: 600 .8125em/1 var(--hv-body);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 160ms var(--hv-spring);
+}
+.scp-kind[aria-pressed="true"], .scp-size[aria-pressed="true"] { color: var(--hv-paper); }
+.scp-kind:active, .scp-size:active { transform: scale(.96); }
+
+/* D7: the message line, its height kept when empty (1.25em at 16px). */
+.scp-said {
+  grid-area: scp-said;
+  align-self: center;
+  min-height: 1.5385em;
+  margin: 0;
+  color: var(--hv-sky);
+  font: 600 .8125em/1.5385 var(--hv-body);
+  text-align: right;
+}
+
+/* D8, D9, M7: the three actions in equal thirds. */
+.scp-acts { grid-area: scp-acts; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .625em; }
+.scp-act {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5em;
+  min-width: 0;
+  min-height: 3em;
+  padding: 0 .25em;
+  border: 0;
+  border-radius: 99em;
+  font-family: var(--hv-body);
+  font-size: 1em;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 160ms var(--hv-spring), filter 160ms var(--hv-spring);
+}
+.scp-act svg { flex: none; width: 1.125em; height: 1.125em; }
+.scp-act span { font-size: .875em; line-height: 1; }
+.scp-copy, .scp-down {
+  color: var(--hv-paper);
+  background: var(--hv-glass-hi), rgba(10, 24, 58, .78);
+  box-shadow: inset 0 1px 0 rgba(235, 244, 255, .24), inset 0 0 1.5em rgba(120, 170, 255, .07),
+    inset 0 0 0 1px var(--hv-line);
+}
+.scp-post {
+  color: rgba(6, 18, 46, 1);
+  background: linear-gradient(180deg, rgba(246, 250, 255, 1), rgba(207, 227, 255, 1) 48%, rgba(156, 196, 255, 1));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), inset 0 -.125em .5em rgba(40, 90, 200, .35),
+    0 .75em 2.125em -.75em rgba(98, 160, 255, .85), 0 0 0 1px rgba(200, 225, 255, .55);
+}
+.scp-act:active { transform: scale(.97); }
+.scp-down[aria-busy="true"] { opacity: .75; cursor: progress; }
+.scp-down[disabled] { opacity: .5; cursor: not-allowed; }
+.scp-down[aria-busy="true"]:active, .scp-down[disabled]:active { transform: none; }
+
+/* D10, K7b: the focus ring, .125em of sky .125em outside (in the pills' own em, .1538em). */
+.scp-x:focus-visible, .scp-act:focus-visible { outline: .125em solid var(--hv-sky); outline-offset: .125em; }
+.scp-kind:focus-visible, .scp-size:focus-visible { outline: .1538em solid var(--hv-sky); outline-offset: .1538em; }
+
+/* D6, M5, M6, M7: what moves under a pointer that can hover. */
+@media (hover: hover) {
+  .scp-kind:hover, .scp-size:hover { color: var(--hv-paper); transform: translateY(-.0769em); }
+  .scp-kind:active, .scp-size:active { transform: scale(.96); }
+  .scp-stage:hover .scp-pic::after { opacity: 1; }
+  .scp-act:hover { transform: translateY(-.0625em); filter: brightness(1.12); }
+  .scp-act:active { transform: scale(.97); }
+  .scp-down[aria-busy="true"]:hover, .scp-down[disabled]:hover { transform: none; filter: none; }
+  .scp-x:hover { transform: rotate(90deg); }
+}
+
+/* M1 to M4: the open, the close, the turn and the sweep (a and b play again on each new picture). */
+@keyframes scp-fade-in { from { opacity: 0; } }
+@keyframes scp-fade-out { to { opacity: 0; } }
+@keyframes scp-rise { from { opacity: 0; transform: translateY(1.5em) scale(.96); } }
+@keyframes scp-sink { to { opacity: 0; transform: translateY(1em) scale(.97); } }
+@keyframes scp-slide-up { from { transform: translateY(100%); } }
+@keyframes scp-slide-down { to { transform: translateY(100%); } }
+@keyframes scp-turn-a {
+  from { opacity: .6; transform: perspective(60em) translateX(-3%) rotateY(-24deg) scale(.94); }
+  to { opacity: 1; transform: perspective(60em) translateX(0) rotateY(0deg) scale(1); }
+}
+@keyframes scp-turn-b {
+  from { opacity: .6; transform: perspective(60em) translateX(-3%) rotateY(-24deg) scale(.94); }
+  to { opacity: 1; transform: perspective(60em) translateX(0) rotateY(0deg) scale(1); }
+}
+@keyframes scp-sweep-a { from { transform: translateX(-130%); } to { transform: translateX(130%); } }
+@keyframes scp-sweep-b { from { transform: translateX(-130%); } to { transform: translateX(130%); } }
+.scp[data-state="open"] .scp-backdrop { animation: scp-fade-in 240ms var(--hv-ease); }
+.scp[data-state="open"] .scp-sheet { animation: scp-rise 420ms var(--hv-spring); }
+.scp[data-state="closing"] .scp-backdrop { animation: scp-fade-out 180ms var(--hv-ease) forwards; }
+.scp[data-state="closing"] .scp-sheet { animation: scp-sink 180ms var(--hv-ease) forwards; }
+.scp-pic[data-turn="a"] .scp-img { animation: scp-turn-a 560ms var(--hv-spring); }
+.scp-pic[data-turn="b"] .scp-img { animation: scp-turn-b 560ms var(--hv-spring); }
+.scp-pic[data-turn="a"]::before { animation: scp-sweep-a 900ms var(--hv-ease) 180ms backwards; }
+.scp-pic[data-turn="b"]::before { animation: scp-sweep-b 900ms var(--hv-ease) 180ms backwards; }
+
+/* D11: the phone, under 720 pixels: a sheet from the bottom, the actions in two rows. */
+@media (max-width: 44.9375em) {
+  .scp { place-items: end stretch; padding: 0; }
+  .scp-sheet {
+    max-width: none;
+    border-radius: 1.5em 1.5em 0 0;
+    padding-bottom: max(1.5em, env(safe-area-inset-bottom));
+  }
+  .scp[data-state="open"] .scp-sheet { animation: scp-slide-up 380ms var(--hv-ease); }
+  .scp[data-state="closing"] .scp-sheet { animation: scp-slide-down 180ms var(--hv-ease) forwards; }
+  .scp[data-size="square"] .scp-pic { max-width: 20em; }
+  .scp-kind, .scp-size { padding: 0 .9231em; }
+  .scp-acts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .scp-post { grid-column: 1 / -1; }
+}
+
+/* D11: a narrow phone, under 400 pixels: the X on a row of its own, the kind pills across theirs. */
+@media (max-width: 24.9375em) {
+  .scp-sheet {
+    grid-template-areas: "scp-x scp-x scp-x" "scp-kinds scp-kinds scp-kinds" "scp-stage scp-stage scp-stage"
+      "scp-sizes scp-said scp-said" "scp-acts scp-acts scp-acts";
+  }
+  .scp-x { margin: -.5em -.5em -.5em 0; }
+  .scp-kinds { justify-self: stretch; }
+  .scp-kind { padding: 0 .3077em; }
+}
+
+/* M9, K6: with reduced motion nothing moves: no turn, sweep, lean, glare, lift, shrink or turn of the X. */
+@media (prefers-reduced-motion: reduce) {
+  .scp, .scp * { animation: none; transition: none; }
+  .scp-x, .scp-pic, .scp-pic::after, .scp-kinds::before, .scp-sizes::before, .scp-kind, .scp-size, .scp-act,
+  .scp-pic[data-turn="a"]::before, .scp-pic[data-turn="b"]::before { transition: none; animation: none; }
+  .scp[data-state="open"] .scp-backdrop, .scp[data-state="open"] .scp-sheet, .scp[data-state="closing"] .scp-backdrop,
+  .scp[data-state="closing"] .scp-sheet, .scp-pic[data-turn="a"] .scp-img,
+  .scp-pic[data-turn="b"] .scp-img { animation: none; }
+  .scp-pic { transform: none; }
+  .scp-pic::after { display: none; }
+  .scp-kind:hover, .scp-size:hover, .scp-kind:active, .scp-size:active, .scp-act:hover, .scp-act:active,
+  .scp-x:hover { transform: none; }
+}
