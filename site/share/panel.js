@@ -130,6 +130,8 @@ export function mountShare(env) {
       img.removeAttribute('src');
       down.setAttribute('disabled', '');
     }
+    // P11, D9: a download still runs after an open rebuilt the markup (P7), so this button is busy until it ends
+    if (busy) down.setAttribute('aria-busy', 'true');
     img.setAttribute('width', String(width));
     img.setAttribute('height', String(height));
     img.setAttribute('alt', card.alt);
@@ -197,8 +199,7 @@ export function mountShare(env) {
   function download() {
     if (busy || !safe) return;
     busy = true;
-    const pressed = q('.scp-down');
-    pressed.setAttribute('aria-busy', 'true');
+    q('.scp-down').setAttribute('aria-busy', 'true');
     const { card, size } = current;
     const [width, height] = SIZES[size];
     const at = epoch;
@@ -207,7 +208,8 @@ export function mountShare(env) {
       if (ended || gone) return;
       ended = true;
       busy = false;
-      pressed.removeAttribute('aria-busy');
+      // the button shown now: an open during the download (P7) built a new one, which paint() marked busy
+      q('.scp-down').removeAttribute('aria-busy');
       if (at === epoch && state === 'open') say(words);
     };
     let image;
