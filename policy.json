@@ -160,6 +160,17 @@
       ],
       "packages": [],
       "attackTests": {}
+    },
+    "SC-F2": {
+      "kind": "fix",
+      "target": "SC-3",
+      "finding": "SC-A3-1",
+      "paths": [
+        "site/share/square.js",
+        "tests/unit/square.test.mjs"
+      ],
+      "packages": [],
+      "attackTests": {}
     }
   }
 }
