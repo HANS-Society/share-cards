@@ -149,6 +149,17 @@
     },
     "SC-V1": {
       "kind": "verify"
+    },
+    "SC-F1": {
+      "kind": "fix",
+      "target": "SC-2",
+      "finding": "SC-A2-1",
+      "paths": [
+        "site/share/wide.js",
+        "tests/unit/wide.test.mjs"
+      ],
+      "packages": [],
+      "attackTests": {}
     }
   }
 }
